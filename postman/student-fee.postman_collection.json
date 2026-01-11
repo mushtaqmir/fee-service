@@ -1,0 +1,53 @@
+{
+  "info": {
+    "name": "Student Fee Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Student",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8081/students",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": \"S1001\",\n  \"studentName\": \"Sharaf Aboobacker\",\n  \"grade\": \"3\",\n  \"mobileNumber\": \"971501234567\",\n  \"schoolName\": \"Skiply School of Excellence\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Student",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/students/S1001"
+      }
+    },
+    {
+      "name": "Collect Fee",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8082/fees/collect",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": \"S1001\",\n  \"feeType\": \"Tuition Fees\",\n  \"amount\": 0.10,\n  \"currency\": \"AED\",\n  \"cardType\": \"MASTERCARD\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Receipt",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8082/receipts/{{receiptNumber}}"
+      }
+    },
+    {
+      "name": "Get Receipts by Student",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8082/receipts/student/S1001"
+      }
+    }
+  ]
+}

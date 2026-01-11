@@ -1,0 +1,60 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: fee-service
+  datasource:
+    url: jdbc:h2:mem:feedb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+
+  resilience4j:
+    circuitbreaker:
+      instances:
+        externalServiceCb:
+          registerHealthIndicator: true
+          slidingWindowType: COUNT_BASED          # or TIME_BASED
+          slidingWindowSize: 20                   # number of calls to consider
+          permittedNumberOfCallsInHalfOpenState: 5
+          minimumNumberOfCalls: 10
+          failureRateThreshold: 50                # % failures to open the circuit
+          waitDurationInOpenState: 30s            # how long to stay open before half-open
+          automaticTransitionFromOpenToHalfOpenEnabled: true
+          recordExceptions:
+            - feign.RetryableException
+            - java.net.ConnectException
+            - java.net.SocketTimeoutException
+            - java.io.IOException
+
+          ignoreExceptions:
+            - com.example.domain.StudentNotFoundException
+
+    retry:
+      instances:
+        externalServiceRetry:
+          maxAttempts: 3
+          waitDuration: 200ms
+
+          retryExceptions:
+            - feign.RetryableException
+            - java.net.ConnectException
+            - java.net.SocketTimeoutException
+          ignoreExceptions:
+            - com.example.domain.StudentNotFoundException
+
+
+    timelimiter:
+      instances:
+        externalServiceTl:
+          timeoutDuration: 2s
